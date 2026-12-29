@@ -22,26 +22,18 @@ Each receipt is saved as `SJ-YYYY-MM-DD-HH-mm.pdf`, named after the **departure*
 
 ## Requirements
 
-- Python 3.10 or later
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs a suitable Python, 3.10 or later, if needed)
 - A desktop session (the sign-in browser window needs a display)
 
 ## Installation
 
-With [pipx](https://pipx.pypa.io/):
-
 ```bash
-pipx install git+https://github.com/alouxndre-io/sj-docs-collector.git
-pipx run --spec playwright playwright install chromium
+uv tool install --with-executables-from playwright git+https://github.com/alouxndre-io/sj-docs-collector.git
+playwright install chromium
 ```
 
-Or with pip in a virtual environment:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install git+https://github.com/alouxndre-io/sj-docs-collector.git
-python -m playwright install chromium
-```
+The first command installs the `sj-docs-collector` command, plus the `playwright` command used by the second
+command to download the browser. To update later, run `uv tool upgrade sj-docs-collector`.
 
 ## Usage
 
@@ -97,14 +89,13 @@ If two receipts have the same departure minute (for example a rebooking), the se
 ## Development
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -e ".[dev]"
-python -m playwright install chromium
+uv sync                                # creates .venv with the dev tools
+uv run playwright install chromium
+uv run sj-docs-collector --help
 
-pytest
-ruff check .
-ruff format --check .
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

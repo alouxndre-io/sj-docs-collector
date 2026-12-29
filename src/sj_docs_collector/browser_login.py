@@ -26,7 +26,7 @@ def sign_in_with_browser(profile_dir: Path, timeout_s: int, transport: Transport
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:  # pragma: no cover
-        raise LoginError("Playwright is not installed. Run: pip install playwright") from exc
+        raise LoginError("Playwright is not installed. Reinstall sj-docs-collector (see the README).") from exc
 
     captured: dict[str, str] = {}
     token_responses = []
@@ -51,8 +51,7 @@ def sign_in_with_browser(profile_dir: Path, timeout_s: int, transport: Transport
             context = playwright.chromium.launch_persistent_context(str(profile_dir), headless=False)
         except Exception as exc:
             raise LoginError(
-                f"Could not start the browser: {exc}\n"
-                "If Chromium is missing, run: python -m playwright install chromium"
+                f"Could not start the browser: {exc}\nIf Chromium is missing, run: playwright install chromium"
             ) from exc
         try:
             context.on("request", on_request)

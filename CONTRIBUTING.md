@@ -17,21 +17,20 @@ from logs and screenshots first.
 ## Making changes
 
 1. Fork the repository and create a branch.
-2. Set up a development environment:
+2. Set up a development environment with [uv](https://docs.astral.sh/uv/):
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate
-   pip install -e ".[dev]"
+   uv sync
    ```
 3. Make your change and add tests for new behaviour. Tests must not call SJ; use the
    fake transport in `tests/test_api.py` or monkeypatch the `api` functions as in
    `tests/test_cli.py`.
 4. Check your work:
    ```bash
-   pytest
-   ruff check .
-   ruff format .
+   uv run pytest
+   uv run ruff check .
+   uv run ruff format .
    ```
+   If you change dependencies, use `uv add` or `uv remove` and commit the updated `uv.lock`.
 5. Add a line to `CHANGELOG.md` under an `Unreleased` heading and open a pull request.
 
 ## Working with SJ's API
