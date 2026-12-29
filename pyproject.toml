@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sj-docs-collector"
+dynamic = ["version"]
+description = "Download your SJ (sj.se) train purchase receipts as PDF files, named after the departure time."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alouxndre" }]
+requires-python = ">=3.10"
+dependencies = ["playwright>=1.40"]
+keywords = ["sj", "receipts", "kvitto", "train", "sweden", "expenses"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Office/Business :: Financial",
+    "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+sj-docs-collector = "sj_docs_collector.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/alouxndre-io/sj-docs-collector"
+Issues = "https://github.com/alouxndre-io/sj-docs-collector/issues"
+Changelog = "https://github.com/alouxndre-io/sj-docs-collector/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/sj_docs_collector/__init__.py"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]

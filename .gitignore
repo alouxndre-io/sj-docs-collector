@@ -1,0 +1,20 @@
+# Personal data: never commit receipts, captures or secrets
+*.pdf
+*.har
+.env
+env
+.sj-docs-collector.json
+receipts/
+tickets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
