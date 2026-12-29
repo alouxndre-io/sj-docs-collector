@@ -71,7 +71,7 @@ Use `--dry-run` first to see which files would be created.
 | `--exclude-cancelled` | Skip cancelled bookings. |
 | `--login-timeout SECONDS` | Time allowed for signing in (default 300). |
 | `--profile-dir DIR` | Browser profile location (see below). |
-| `--no-strict-x509` | Relax Python's strict certificate checks (see Troubleshooting). |
+| `--no-strict-x509` | Relax Python's strict certificate checks, needed behind some TLS-inspecting proxies. The certificate chain is still verified. |
 
 If two receipts have the same departure minute (for example a rebooking), the second one gets a `-2` suffix.
 
@@ -89,16 +89,6 @@ If two receipts have the same departure minute (for example a rebooking), the se
 - Each output folder contains `.sj-docs-collector.json`, which lists the downloaded receipt IDs. A receipt ID is enough to download that receipt from SJ, so treat the file (and the PDFs) as private.
 
 ## Troubleshooting
-
-**The browser shows a certificate error, or downloads fail with `CERTIFICATE_VERIFY_FAILED`.**
-Your network probably inspects HTTPS traffic with a company certificate (for example Zscaler).
-
-- On Linux, Chromium reads trusted certificates from `~/.pki/nssdb`. Add your company's root certificate there:
-  ```bash
-  sudo apt install libnss3-tools
-  certutil -d sql:$HOME/.pki/nssdb -A -t "C,," -n "Company Root CA" -i /path/to/company-root.crt
-  ```
-- Python 3.13 and later reject some of these certificates under its strict checks. Run with `--no-strict-x509`. The certificate chain is still verified.
 
 **"Timed out waiting for sign-in."** The tool waits until the purchase history page has loaded your purchases. Make sure you end up on that page after signing in, or raise `--login-timeout`.
 
